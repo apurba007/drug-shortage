@@ -1,0 +1,8 @@
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+.venv/
+venv/
+# raw data (~730 MB) comes from `python get_data.py`; processed tables are rebuilt by run_all.py
+data/
+*.zip

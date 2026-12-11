@@ -1,0 +1,376 @@
+run started 2026-12-10 22:54  |  python 3.9.6
+
+==========================================================================================
+Week 2 - check the raw data
+==========================================================================================
+== SHORTAGES (the label)
+  1611 rows x 38 cols | status: {'Current': 1142, 'To Be Discontinued': 450, 'Resolved': 19}
+  posted 2012-01-01 to 2026-10-22 | posts by year: {2012: 77, 2015: 6, 2016: 27, 2017: 100, 2018: 182, 2019: 20, 2020: 145, 2021: 53, 2022: 171, 2023: 345, 2024: 11, 2025: 115, 2026: 359}
+  rows with the placeholder date 01/01/2012: 24
+  package NDCs listed twice: 26 (52 rows)
+  openfda block empty: 18.7% | by status: {'Current': 0.126, 'Resolved': 0.158, 'To Be Discontinued': 0.344}
+
+== NDC DIRECTORY (drugs, makers, market dates)
+  product            116502 rows of  116502 lines | 20 cols
+  package            219107 rows of  219107 lines | 8 cols
+  product_excluded   207190 rows of  207190 lines | 20 cols
+  package_excluded   385676 rows of  385676 lines | 8 cols
+  excluded products, share filled: {'NONPROPRIETARYNAME': 0.0, 'DOSAGEFORMNAME': 0.0, 'SUBSTANCENAME': 0.0, 'ENDMARKETINGDATE': 0.659, 'LISTING_RECORD_CERTIFIED_THROUGH': 0.987}
+
+== NADAC (price)
+  2019:  1298197 rows | 52 weekly releases | price missing 0
+  2020:  1313469 rows | 53 weekly releases | price missing 0
+  2021:  1293586 rows | 52 weekly releases | price missing 0
+
+== RECALLS
+  18048 recalls loaded (file says 18048) | 2019-2021: 3870, with an openfda NDC: 680
+
+== JOINS
+  shortage rows -> NDC product: current file only 90.3%, with excluded 99.7%
+  NADAC 2021 codes -> NDC package: current only 59.5%, with excluded 93.6%
+[5s]
+
+==========================================================================================
+Week 3 - build the 2019 and 2021 drug tables
+==========================================================================================
+
+=== drug table 2019 -> /Users/oxy/Desktop/MSDS/prac2/data/processed/drugs_2019.csv
+  excluded products with no drug key (dropped): 7897
+  Rx products on the market at cutoff: 54306
+    of which only in the excluded file: 26044
+  generic drugs on the market at cutoff: 1325
+  shortage rows with no drug key: 5
+  drugs already short at cutoff (dropped): 17
+  shortage drugs posted after cutoff but not generic at cutoff: 19, e.g. ['ACETYL L-TYROSINE / ALANINE / ARGININE / ASPA', 'ACETYL L-TYROSINE / ALANINE / ARGININE / ASPA', 'ALANINE / ARGININE / ASPARTIC ACID / GLUTAMIC', 'ALANINE / ARGININE / GLYCINE / HISTIDINE / IS']
+  recalls 2017-2019: 4610
+    linked to a drug: 982
+  rows: 1308
+  positives (shortage posted after cutoff): 35
+
+=== drug table 2021 -> /Users/oxy/Desktop/MSDS/prac2/data/processed/drugs_2021.csv
+  excluded products with no drug key (dropped): 7897
+  Rx products on the market at cutoff: 54278
+    of which only in the excluded file: 19670
+  generic drugs on the market at cutoff: 1379
+  shortage rows with no drug key: 5
+  drugs already short at cutoff (dropped): 31
+  shortage drugs posted after cutoff but not generic at cutoff: 14, e.g. ['BACITRACIN | eye/ear', 'CETIRIZINE | injectable', 'CONIVAPTAN | injectable', 'ISOCARBOXAZID | oral solid']
+  recalls 2019-2021: 3870
+    linked to a drug: 1128
+  rows: 1348
+  positives (shortage posted after cutoff): 22
+[13s]
+
+==========================================================================================
+Week 3 - findings (Three Things Card)
+==========================================================================================
+1348 generic drugs on the market 12/31/2021, 22 went into a new shortage (1.6%)
+
+Finding 1: injectables vs everything else
+  injectable                    14/  297 =  4.71%  Wilson 95% [2.83%, 7.76%]  (1/sqrt(n) = +/-5.8%)
+  not injectable                 8/ 1051 =  0.76%  Wilson 95% [0.39%, 1.49%]  (1/sqrt(n) = +/-3.1%)
+  risk ratio 6.19 [2.62, 14.62]   Fisher p = 0.0000
+
+  same, against oral tablets/capsules only
+  injectable                    14/  297 =  4.71%  Wilson 95% [2.83%, 7.76%]  (1/sqrt(n) = +/-5.8%)
+  oral tablet/capsule            6/  718 =  0.84%  Wilson 95% [0.38%, 1.81%]  (1/sqrt(n) = +/-3.7%)
+  risk ratio 5.64 [2.19, 14.54]   Fisher p = 0.0002
+
+Finding 2: controlled substances vs not
+  controlled                     7/  116 =  6.03%  Wilson 95% [2.95%, 11.93%]  (1/sqrt(n) = +/-9.3%)
+  not controlled                15/ 1232 =  1.22%  Wilson 95% [0.74%, 2.00%]  (1/sqrt(n) = +/-2.8%)
+  risk ratio 4.96 [2.06, 11.91]   Fisher p = 0.0017
+
+Finding 3: 2 or fewer manufacturers vs 3 or more
+  <=2 manufacturers              5/  380 =  1.32%  Wilson 95% [0.56%, 3.04%]  (1/sqrt(n) = +/-5.1%)
+  >=3 manufacturers             17/  968 =  1.76%  Wilson 95% [1.10%, 2.79%]  (1/sqrt(n) = +/-3.2%)
+  risk ratio 0.75 [0.28, 2.02]   Fisher p = 0.6420
+
+  stricter cut: 1 manufacturer vs 2 or more
+  1 manufacturer                 0/  166 =  0.00%  Wilson 95% [0.00%, 2.26%]  (1/sqrt(n) = +/-7.8%)
+  >=2 manufacturers             22/ 1182 =  1.86%  Wilson 95% [1.23%, 2.80%]  (1/sqrt(n) = +/-2.9%)
+  risk ratio 0.00 [nan, nan]   Fisher p = 0.0982
+
+Dead finding: no NADAC price vs priced
+  no NADAC price                12/  433 =  2.77%  Wilson 95% [1.59%, 4.78%]  (1/sqrt(n) = +/-4.8%)
+  priced                        10/  915 =  1.09%  Wilson 95% [0.59%, 2.00%]  (1/sqrt(n) = +/-3.3%)
+  risk ratio 2.54 [1.10, 5.82]   Fisher p = 0.0355
+
+Didn't make the cut: lost a manufacturer in last 2 years
+  >=1 exit                       8/  384 =  2.08%  Wilson 95% [1.06%, 4.06%]  (1/sqrt(n) = +/-5.1%)
+  no exit                       14/  964 =  1.45%  Wilson 95% [0.87%, 2.42%]  (1/sqrt(n) = +/-3.2%)
+  risk ratio 1.43 [0.61, 3.39]   Fisher p = 0.4747
+
+Didn't make the cut: recall in last 2 years
+  recall                         7/  341 =  2.05%  Wilson 95% [1.00%, 4.18%]  (1/sqrt(n) = +/-5.4%)
+  no recall                     15/ 1007 =  1.49%  Wilson 95% [0.90%, 2.44%]  (1/sqrt(n) = +/-3.2%)
+  risk ratio 1.38 [0.57, 3.35]   Fisher p = 0.4640
+
+Didn't make the cut: cheapest price quartile vs rest (priced drugs)
+  cheapest quartile              3/  229 =  1.31%  Wilson 95% [0.45%, 3.78%]  (1/sqrt(n) = +/-6.6%)
+  other quartiles                7/  686 =  1.02%  Wilson 95% [0.50%, 2.09%]  (1/sqrt(n) = +/-3.8%)
+  risk ratio 1.28 [0.33, 4.92]   Fisher p = 0.7175
+
+--- Other-cause check for Finding 1: manufacturer count
+  share with <=2 manufacturers: {'not injectable': 0.27, 'injectable': 0.323}
+
+  within <=2 manufacturers
+  injectable                     4/   96 =  4.17%  Wilson 95% [1.63%, 10.23%]  (1/sqrt(n) = +/-10.2%)
+  not injectable                 1/  284 =  0.35%  Wilson 95% [0.06%, 1.97%]  (1/sqrt(n) = +/-5.9%)
+  risk ratio 11.83 [1.34, 104.59]   Fisher p = 0.0156
+
+  within >=3 manufacturers
+  injectable                    10/  201 =  4.98%  Wilson 95% [2.72%, 8.91%]  (1/sqrt(n) = +/-7.1%)
+  not injectable                 7/  767 =  0.91%  Wilson 95% [0.44%, 1.87%]  (1/sqrt(n) = +/-3.6%)
+  risk ratio 5.45 [2.10, 14.14]   Fisher p = 0.0006
+  Mantel-Haenszel risk ratio adjusted for manufacturer count: 6.35
+
+--- Other-cause check for Finding 2: injectables
+
+  controlled vs not, non-injectables only
+  controlled                     4/  104 =  3.85%  Wilson 95% [1.51%, 9.47%]  (1/sqrt(n) = +/-9.8%)
+  not controlled                 4/  947 =  0.42%  Wilson 95% [0.16%, 1.08%]  (1/sqrt(n) = +/-3.2%)
+  risk ratio 9.11 [2.31, 35.87]   Fisher p = 0.0046
+
+--- Other-cause check for Finding 3: injectables
+
+  <=2 vs >=3 manufacturers, injectables only
+  <=2 manufacturers              4/   96 =  4.17%  Wilson 95% [1.63%, 10.23%]  (1/sqrt(n) = +/-10.2%)
+  >=3 manufacturers             10/  201 =  4.98%  Wilson 95% [2.72%, 8.91%]  (1/sqrt(n) = +/-7.1%)
+  risk ratio 0.84 [0.27, 2.60]   Fisher p = 1.0000
+
+--- Why the price finding died
+  injectable share: {'unpriced': 0.603, 'priced': 0.039}
+
+  unpriced vs priced, injectables only
+  no NADAC price                12/  261 =  4.60%  Wilson 95% [2.65%, 7.86%]  (1/sqrt(n) = +/-6.2%)
+  priced                         2/   36 =  5.56%  Wilson 95% [1.54%, 18.14%]  (1/sqrt(n) = +/-16.7%)
+  risk ratio 0.83 [0.19, 3.55]   Fisher p = 0.6813
+
+--- Shortage rate by form group
+               shortages  drugs
+form_group                     
+eye/ear                0     52
+inhaled/nasal          0     28
+injectable            14    297
+oral liquid            2    153
+oral solid             5    614
+oral solid ER          1    104
+other                  0     23
+topical                0     77
+
+saved /Users/oxy/Desktop/MSDS/prac2/drug-shortage/output/wk3_findings.csv
+[0s]
+
+==========================================================================================
+Week 3 - chart for the biggest finding
+==========================================================================================
+saved /Users/oxy/Desktop/MSDS/prac2/drug-shortage/output/wk3_chart_injectables.png
+[0s]
+
+==========================================================================================
+Week 4 - method vs alternative vs baselines
+==========================================================================================
+train: 1286 drugs, 13 positives | test: 1348 drugs, 22 positives
+Firth coefficients (per SD): {'const': -5.29, 'injectable': 1.14, 'controlled': 0.25, 'log_mfr': 0.29, 'unpriced': 0.09, 'years_listed': 0.24, 'lost_mfr': -0.2, 'recall': 0.28}
+
+1/sqrt(n) margin for n = 1348: +/-0.027
+                                               PR-AUC   95% bootstrap CI  top-50 hits
+Overall rate (no ranking)                       0.016   [0.010, 0.023]      0.8 of 22
+Fewest manufacturers first (today's rule)       0.014   [0.009, 0.022]      0.0 of 22
+Form lookup table (train rate by form)          0.034   [0.018, 0.056]      1.1 of 22
+Firth logistic regression (method)              0.090   [0.035, 0.223]      6.0 of 22
+Gradient boosting (alternative)                 0.066   [0.025, 0.187]      2.0 of 22
+Injectables first, then controlled (rule)       0.069   [0.033, 0.263]      4.4 of 22
+
+Paired bootstrap differences in PR-AUC (a tie if the CI crosses 0 or the gap is under the margin):
+  Firth - Form lookup table (train rate by form)   +0.056  [+0.012, +0.180]
+  Firth - Injectables first, then controlled (rule +0.021  [-0.157, +0.119]
+  Firth - Gradient boosting (alternative)          +0.024  [-0.084, +0.137]
+  Firth - Fewest manufacturers first (today's rule +0.076  [+0.023, +0.206]
+
+By holdout period (the other period's shortages left out):
+  2022-2023: 18 shortages | Overall rate=0.013  Fewest manufacturers f=0.010  Form lookup table=0.027  Firth logistic regress=0.082  Gradient boosting=0.065  Injectables first, the=0.050
+  2024-2026: 4 shortages | Overall rate=0.003  Fewest manufacturers f=0.006  Form lookup table=0.008  Firth logistic regress=0.028  Gradient boosting=0.010  Injectables first, the=0.031
+
+Shortages in Firth's top 50:
+ rank                      drug first_post
+    2     DEXTROSE | injectable 2022-01-13
+   14   MEPERIDINE | injectable 2025-05-30
+   27    ETOMIDATE | injectable 2022-10-05
+   31  CLINDAMYCIN | injectable 2023-03-21
+   37 REMIFENTANIL | injectable 2022-06-28
+   45   SUFENTANIL | injectable 2022-05-03
+
+saved /Users/oxy/Desktop/MSDS/prac2/drug-shortage/output/wk4_results.csv and /Users/oxy/Desktop/MSDS/prac2/drug-shortage/output/wk4_top50_holdout.csv
+[3s]
+
+==========================================================================================
+Week 5 - method again with the leak fixed (later shortages kept as negatives)
+==========================================================================================
+train: 1308 drugs, 13 positives | test: 1348 drugs, 22 positives  [later shortages kept as train negatives]
+Firth coefficients (per SD): {'const': -5.27, 'injectable': 1.14, 'controlled': 0.22, 'log_mfr': 0.28, 'unpriced': 0.06, 'years_listed': 0.22, 'lost_mfr': -0.23, 'recall': 0.27}
+
+1/sqrt(n) margin for n = 1348: +/-0.027
+                                               PR-AUC   95% bootstrap CI  top-50 hits
+Overall rate (no ranking)                       0.016   [0.010, 0.023]      0.8 of 22
+Fewest manufacturers first (today's rule)       0.014   [0.009, 0.022]      0.0 of 22
+Form lookup table (train rate by form)          0.034   [0.018, 0.056]      1.1 of 22
+Firth logistic regression (method)              0.086   [0.034, 0.212]      6.0 of 22
+Gradient boosting (alternative)                 0.062   [0.024, 0.180]      1.0 of 22
+Injectables first, then controlled (rule)       0.069   [0.033, 0.263]      4.4 of 22
+
+Paired bootstrap differences in PR-AUC (a tie if the CI crosses 0 or the gap is under the margin):
+  Firth - Form lookup table (train rate by form)   +0.051  [+0.011, +0.173]
+  Firth - Injectables first, then controlled (rule +0.017  [-0.164, +0.116]
+  Firth - Gradient boosting (alternative)          +0.023  [-0.085, +0.138]
+  Firth - Fewest manufacturers first (today's rule +0.072  [+0.021, +0.196]
+
+By holdout period (the other period's shortages left out):
+  2022-2023: 18 shortages | Overall rate=0.013  Fewest manufacturers f=0.010  Form lookup table=0.027  Firth logistic regress=0.080  Gradient boosting=0.061  Injectables first, the=0.050
+  2024-2026: 4 shortages | Overall rate=0.003  Fewest manufacturers f=0.006  Form lookup table=0.008  Firth logistic regress=0.020  Gradient boosting=0.010  Injectables first, the=0.031
+
+Shortages in Firth's top 50:
+ rank                      drug first_post
+    2     DEXTROSE | injectable 2022-01-13
+   22   MEPERIDINE | injectable 2025-05-30
+   25    ETOMIDATE | injectable 2022-10-05
+   38  CLINDAMYCIN | injectable 2023-03-21
+   41 REMIFENTANIL | injectable 2022-06-28
+   49   SUFENTANIL | injectable 2022-05-03
+
+saved /Users/oxy/Desktop/MSDS/prac2/drug-shortage/output/wk5_method_fixed.csv and /Users/oxy/Desktop/MSDS/prac2/drug-shortage/output/wk5_top50_holdout_fixed.csv
+[3s]
+
+==========================================================================================
+Week 5 - the one number and today's watchlist
+==========================================================================================
+short Firth coefficients (per SD): {'const': -5.34, 'injectable': 1.2, 'controlled': 0.24, 'log_mfr': 0.35}
+
+holdout: 1348 drugs on the market end of 2021, 22 new shortages 2022-2026
+  Random 50 drugs                        top-50 catches  0.8 of 22  (Wilson range 0.2-5.2)
+  Fewest manufacturers first (today)     top-50 catches  0.0 of 22  (Wilson range 0.0-3.6)
+  Injectables first, then controlled     top-50 catches  4.5 of 22  (Wilson range 1.6-9.4)
+  Watchlist model (3 clues)              top-50 catches  4.4 of 22  (Wilson range 1.6-9.4)
+  2022-2023: Random 50 drugs=0.6/18  Fewest manufacturers f=0.0/18  Injectables first, the=3.3/18  Watchlist model=3.5/18
+  2024-2026: Random 50 drugs=0.2/4  Fewest manufacturers f=0.0/4  Injectables first, the=1.3/4  Watchlist model=1.0/4
+  shortages the holdout top 50 caught: ['REMIFENTANIL | injectable', 'DEXTROSE | injectable', 'MEPERIDINE | injectable', 'SUFENTANIL | injectable']
+
+today (2026-10-25): 1453 generic drugs on the market and not short; watchlist saved
+  watchlist: 50 injectables, 11 controlled, 11 both; with a discontinuation notice: 14
+  injectables on the market and not short: 315, controlled: 12, with a discontinuation notice: 47
+  controlled injectables: ['BRIVARACETAM', 'BUPRENORPHINE', 'BUTORPHANOL', 'DIAZEPAM', 'KETAMINE', 'LACOSAMIDE', 'METHADONE', 'METHOHEXITAL', 'PENTOBARBITAL', 'TESTOSTERONE', 'TESTOSTERONE CYPIONATE', 'TESTOSTERONE ENANTHATE']
+[1s]
+
+==========================================================================================
+Week 5 - chart for the recommendation
+==========================================================================================
+saved /Users/oxy/Desktop/MSDS/prac2/drug-shortage/output/wk5_chart_top50.png
+[0s]
+
+==========================================================================================
+Week 7 - supplier network with FDA's application holders (Drugs@FDA)
+==========================================================================================
+applications behind today's injectables: 2139, found in Drugs@FDA: 2128 (99%)
+HealthFirst lists 137 of these applications and is FDA's sponsor for 0
+
+injectables: 315 | companies: 327 | company-drug links: 1845
+injectables with 2 or fewer makers: 87 (28%), single maker: 29
+controlled injectables: 12, with 2 or fewer makers: 4, with a Hikma company: 8, where Hikma is the only maker: 0
+
+companies behind the most thin injectables:
+                    injectables  thin_injectables  controlled_injectables
+company                                                                  
+FRESENIUS KABI USA          128                13                       3
+HIKMA                        90                10                       5
+HOSPIRA                      57                10                       4
+GLAND                        99                 6                       3
+AM REGENT                    25                 6                       1
+AMNEAL                       46                 4                       0
+SANDOZ                       37                 4                       0
+XGEN PHARMS                  14                 4                       0
+HIKMA FARMACEUTICA           25                 3                       3
+PH HEALTH                    23                 3                       3
+
+the top 5 companies sit behind 39 of the 87 thin injectables
+
+who makes each controlled injectable:
+                                     n_makers  hikma                                                                                                                                                                makers
+key                                                                                                                                                                                                                       
+TESTOSTERONE | injectable                   1      0                                                                                                                                                               KEENOVA
+BUTORPHANOL | injectable                    2      1                                                                                                                                           HIKMA FARMACEUTICA; HOSPIRA
+METHOHEXITAL | injectable                   2      0                                                                                                                                        ONESOURCE SPECIALTY; PH HEALTH
+PENTOBARBITAL | injectable                  2      1                                                                                                                                              HIKMA; SAGENT PHARMS INC
+TESTOSTERONE ENANTHATE | injectable         3      1                                                                                                                  ANTARES PHARMA INC; EUGIA PHARMA; HIKMA FARMACEUTICA
+BRIVARACETAM | injectable                   4      0                                                                                                                                 HAINAN POLY; MICRO LABS; MSN; UCB INC
+METHADONE | injectable                      4      1                                                                                                           BRECKENRIDGE; HIKMA; LONG GROVE PHARMS; MYLAN INSTITUTIONAL
+BUPRENORPHINE | injectable                  7      1                                                                                            BRAEBURN; GLAND; HIKMA; HOSPIRA; INDIVIOR; PH HEALTH; SOMERSET THERAPS LLC
+KETAMINE | injectable                       7      1                                                                              BAXTER HLTHCARE CORP; EUGIA PHARMA; FRESENIUS KABI USA; GLAND; HIKMA; HOSPIRA; PH HEALTH
+DIAZEPAM | injectable                       8      1                                                                ALEMBIC; BAXTER HLTHCARE CORP; DR REDDYS; FRESENIUS KABI USA; HIKMA; HOSPIRA; REGCON HOLDINGS; US ARMY
+TESTOSTERONE CYPIONATE | injectable        11      1                           AM REGENT; AZURITY; BPI LABS; CIPLA; EUGIA PHARMA; HIKMA FARMACEUTICA; PADAGIS US; PFIZER; SUN PHARM INDS LTD; WILSHIRE PHARMS INC; XIROMED
+LACOSAMIDE | injectable                    13      0  ACELLA; ASPIRO; DR REDDYS; FRESENIUS KABI USA; GLAND; GLENMARK PHARMS; HAINAN POLY; MSN; OP NANOPHARMA; REGCON HOLDINGS; SOMERSET THERAPS LLC; UCB INC; ZYDUS PHARMS
+
+saved wk7_companies.csv, wk7_injectables_today.csv, wk7_controlled_makers.csv in /Users/oxy/Desktop/MSDS/prac2/drug-shortage/output
+[0s]
+
+==========================================================================================
+Week 7-8 - appendix slides A1 and A2
+==========================================================================================
+--- A1: Couldn't 4 or 5 just be luck?
+   period                             approach  shortages  hits   lo   hi
+2022-2023                  Fewest makers first         18  0.00 0.00 3.57
+2022-2023                  50 picked at random         18  0.69 0.18 5.25
+2022-2023 Injectables first, controlled on top         18  3.31 1.03 8.11
+2024-2026                  Fewest makers first          4  0.00 0.00 3.57
+2024-2026                  50 picked at random          4  0.17 0.00 3.57
+2024-2026 Injectables first, controlled on top          4  1.26 0.18 5.25
+saved final_A1_two_periods.png / .csv
+
+--- A2: If one big supplier has a problem, how much of this list goes down?
+                  drug  n_makers  hikma  discontinuation_notice
+          Testosterone         1      0                       0
+         Pentobarbital         2      1                       0
+          Methohexital         2      0                       0
+           Butorphanol         2      1                       0
+Testosterone Enanthate         3      1                       0
+             Methadone         4      1                       0
+          Brivaracetam         4      0                       0
+              Ketamine         7      1                       1
+         Buprenorphine         7      1                       0
+              Diazepam         8      1                       0
+Testosterone Cypionate        11      1                       0
+            Lacosamide        13      0                       0
+saved final_A2_controlled_makers.png / .csv
+[0s]
+
+==========================================================================================
+Week 8 - final summary
+==========================================================================================
+                                                        number  value                    source file
+           generic drugs on the market 12/31/2021 (test table)   1348  data/processed/drugs_2021.csv
+                          new shortages first posted 2022-2026     22                 drugs_2021.csv
+                                injectables on the market 2021    297               wk3_findings.csv
+                               new shortages among injectables     14               wk3_findings.csv
+                                 risk ratio, injectable vs not   6.19               wk3_findings.csv
+                                 risk ratio, controlled vs not   4.96               wk3_findings.csv
+                                  risk ratio, <=2 makers vs 3+   0.75               wk3_findings.csv
+                     controlled injectables on the market 2021     12                 drugs_2021.csv
+                                       of those, new shortages      3                 drugs_2021.csv
+ONE NUMBER: top-50 hits, injectables first / controlled on top    4.5             wk5_top50_hits.csv
+                                         95% Wilson range, low    1.6             wk5_top50_hits.csv
+                                        95% Wilson range, high    9.4             wk5_top50_hits.csv
+                              top-50 hits, fewest makers first    0.0             wk5_top50_hits.csv
+                                     top-50 hits, 50 at random    0.8             wk5_top50_hits.csv
+                               PR-AUC Firth (after Week 5 fix)  0.086           wk5_method_fixed.csv
+                                 PR-AUC injectables-first rule  0.069           wk5_method_fixed.csv
+         generic injectables on the market today and not short    315      wk7_injectables_today.csv
+                                        with 2 or fewer makers     87      wk7_injectables_today.csv
+                              with a To Be Discontinued notice     47      wk7_injectables_today.csv
+                     companies holding an application for them    327              wk7_companies.csv
+             controlled injectables today with a Hikma company      8 final_A2_controlled_makers.csv
+    controlled injectables today where Hikma is the only maker      0 final_A2_controlled_makers.csv
+
+saved /Users/oxy/Desktop/MSDS/prac2/drug-shortage/output/FINAL_SUMMARY.md and /Users/oxy/Desktop/MSDS/prac2/drug-shortage/output/final_numbers.csv
+[0s]
+
+all done in 0.4 min. Outputs are in /Users/oxy/Desktop/MSDS/prac2/drug-shortage/output

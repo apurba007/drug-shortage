@@ -1,0 +1,316 @@
+key,n_makers,controlled,discontinuation_notice,hikma
+ACETAMINOPHEN | injectable,11,0,0,1
+ACETAZOLAMIDE | injectable,5,0,0,1
+ACETYLCYSTEINE | injectable,8,0,0,0
+ACYCLOVIR | injectable,5,0,0,1
+ADENOSINE | injectable,8,0,0,0
+ALCOHOL | injectable,5,0,1,0
+ALLOPURINOL | injectable,3,0,0,1
+ALPROSTADIL | injectable,3,0,0,0
+AMIKACIN | injectable,5,0,0,1
+AMINOCAPROIC ACID | injectable,2,0,0,0
+AMINOPHYLLINE | injectable,1,0,0,0
+AMIODARONE | injectable,7,0,0,1
+AMMONIA N-13 | injectable,18,0,0,0
+AMPHOTERICIN B | injectable,5,0,0,0
+AMPICILLIN / SULBACTAM | injectable,8,0,0,0
+AMPICILLIN | injectable,7,0,1,0
+ANGIOTENSIN II | injectable,2,0,0,0
+APOMORPHINE | injectable,2,0,0,0
+ARGATROBAN | injectable,9,0,0,0
+ARSENIC TRIOXIDE | injectable,11,0,1,0
+ASCORBIC ACID | injectable,4,0,0,0
+ATRACURIUM | injectable,3,0,0,0
+AZATHIOPRINE | injectable,1,0,0,1
+AZELASTINE | injectable,4,0,0,0
+AZITHROMYCIN | injectable,6,0,1,0
+AZTREONAM | injectable,3,0,0,0
+BACLOFEN | injectable,5,0,0,0
+BENDAMUSTINE | injectable,9,0,1,0
+BENZTROPINE | injectable,4,0,1,1
+BETAMETHASONE | injectable,2,0,0,0
+BETIATIDE | injectable,3,0,0,0
+BIVALIRUDIN | injectable,10,0,0,0
+BLEOMYCIN | injectable,4,0,0,1
+BORTEZOMIB | injectable,18,0,0,0
+BRIVARACETAM | injectable,4,1,0,0
+BUMETANIDE | injectable,8,0,0,0
+BUPRENORPHINE | injectable,7,1,0,1
+BUSULFAN | injectable,6,0,1,0
+BUTORPHANOL | injectable,2,1,0,1
+CAFFEINE | injectable,7,0,0,1
+CALCITONIN SALMON | injectable,9,0,0,0
+CALCITRIOL | injectable,1,0,0,0
+CALCIUM CHLORIDE / DEXTROSE / POTASSIUM CHLORIDE / SODIUM CHLORIDE / SODIUM LACTATE | injectable,4,0,0,0
+CALCIUM CHLORIDE / MAGNESIUM CHLORIDE / POTASSIUM CHLORIDE / SODIUM CHLORIDE | injectable,3,0,1,0
+CALCIUM CHLORIDE / POTASSIUM CHLORIDE / SODIUM CHLORIDE / SODIUM LACTATE | injectable,4,0,0,0
+CALCIUM CHLORIDE | injectable,8,0,1,0
+CALCIUM GLUCONATE MONOHYDRATE | injectable,7,0,0,0
+CANGRELOR | injectable,2,0,0,0
+CARBOPROST | injectable,14,0,0,0
+CASPOFUNGIN | injectable,5,0,1,0
+CEFAZOLIN | injectable,9,0,0,1
+CEFEPIME | injectable,6,0,1,1
+CEFOTETAN | injectable,3,0,0,1
+CEFOXITIN | injectable,4,0,0,1
+CEFTAROLINE FOSAMIL | injectable,2,0,0,0
+CEFTAZIDIME | injectable,2,0,1,0
+CEFTRIAXONE | injectable,9,0,0,1
+CEFUROXIME | injectable,3,0,0,1
+CHLORAMPHENICOL | injectable,1,0,0,0
+CHLOROPROCAINE | injectable,2,0,0,1
+CHLOROTHIAZIDE | injectable,5,0,0,0
+CHLORPROMAZINE | injectable,9,0,0,1
+CHROMIC | injectable,2,0,0,0
+CIDOFOVIR | injectable,2,0,0,0
+CILASTATIN / IMIPENEM | injectable,3,0,1,0
+CIPROFLOXACIN | injectable,1,0,0,0
+CISATRACURIUM | injectable,13,0,1,1
+CISPLATIN | injectable,7,0,0,1
+CITRIC ACID / DEXTROSE / SODIUM CITRATE | injectable,2,0,0,0
+CITRIC ACID / DEXTROSE / TRISODIUM | injectable,1,0,0,0
+CLADRIBINE | injectable,3,0,0,1
+CLOFARABINE | injectable,7,0,0,0
+CLONIDINE | injectable,3,0,0,1
+COLISTIMETHATE | injectable,4,0,0,0
+COSYNTROPIN | injectable,2,0,0,0
+CUPRIC | injectable,5,0,0,0
+CYANOCOBALAMIN | injectable,12,0,0,0
+CYCLOPHOSPHAMIDE | injectable,13,0,0,0
+CYTARABINE | injectable,4,0,0,0
+DACARBAZINE | injectable,3,0,0,1
+DACTINOMYCIN | injectable,4,0,0,0
+DALBAVANCIN | injectable,6,0,0,0
+DANTROLENE | injectable,4,0,0,1
+DAPTOMYCIN | injectable,18,0,1,1
+DAUNORUBICIN | injectable,3,0,0,1
+DECITABINE | injectable,12,0,1,0
+DEFEROXAMINE | injectable,4,0,0,0
+DEHYDRATED ALCOHOL | injectable,1,0,0,0
+DESMOPRESSIN | injectable,8,0,0,0
+DEXRAZOXANE | injectable,3,0,0,1
+DEXTRAN 40 | injectable,1,0,0,0
+DEXTROSE / POTASSIUM CHLORIDE / SODIUM CHLORIDE | injectable,4,0,0,0
+DEXTROSE / POTASSIUM CHLORIDE | injectable,4,0,0,0
+DEXTROSE / SODIUM CHLORIDE | injectable,4,0,0,0
+DIAZEPAM | injectable,8,1,0,1
+DIBASIC / MONOBASIC | injectable,5,0,0,0
+DICYCLOMINE | injectable,6,0,0,1
+DIGOXIN | injectable,3,0,0,1
+DIHYDROERGOTAMINE | injectable,6,0,0,1
+DILTIAZEM | injectable,5,0,1,1
+DIMENHYDRINATE | injectable,1,0,0,0
+DIMETHYL SULFOXIDE | injectable,2,0,0,0
+DIPHENHYDRAMINE | injectable,6,0,0,0
+DIPYRIDAMOLE | injectable,1,0,0,1
+DOCETAXEL | injectable,19,0,1,1
+DOXERCALCIFEROL | injectable,4,0,1,0
+DOXORUBICIN | injectable,14,0,0,1
+DOXYCYCLINE | injectable,14,0,0,0
+DROPERIDOL | injectable,2,0,0,1
+EDARAVONE | injectable,2,0,0,0
+EDETATE | injectable,1,0,0,0
+ENALAPRILAT | injectable,2,0,0,1
+ENOXAPARIN | injectable,10,0,1,0
+EPHEDRINE | injectable,15,0,0,1
+EPINEPHRINE / PRILOCAINE | injectable,1,0,0,0
+EPINEPHRINE | injectable,14,0,1,1
+EPOPROSTENOL | injectable,4,0,0,0
+EPTIFIBATIDE | injectable,7,0,0,0
+ERIBULIN | injectable,10,0,0,0
+ERTAPENEM | injectable,6,0,0,0
+ERYTHROMYCIN LACTOBIONATE | injectable,2,0,0,0
+ESMOLOL | injectable,9,0,0,0
+ESOMEPRAZOLE | injectable,3,0,0,0
+ESTRADIOL CYPIONATE | injectable,1,0,0,0
+ESTRADIOL VALERATE | injectable,4,0,0,1
+ETHACRYNATE | injectable,2,0,0,0
+ETOPOSIDE | injectable,6,0,0,1
+EXENATIDE | injectable,2,0,0,0
+FAMOTIDINE | injectable,5,0,0,1
+FERRIC CARBOXYMALTOSE | injectable,3,0,0,0
+FERUMOXYTOL NON-STOICHIOMETRIC MAGNETITE | injectable,2,0,0,0
+FLOXURIDINE | injectable,2,0,0,1
+FLUCONAZOLE | injectable,3,0,0,1
+FLUDARABINE | injectable,5,0,0,0
+FLUDEOXYGLUCOSE F-18 | injectable,25,0,0,0
+FLUMAZENIL | injectable,3,0,0,1
+FLUORESCEIN | injectable,5,0,0,0
+FLUOROURACIL | injectable,8,0,0,0
+FLUPHENAZINE DECANOATE | injectable,7,0,0,1
+FLUPHENAZINE | injectable,1,0,0,0
+FOLIC ACID | injectable,2,0,0,0
+FOMEPIZOLE | injectable,4,0,0,0
+FONDAPARINUX | injectable,5,0,0,0
+FOSAPREPITANT DIMEGLUMINE | injectable,15,0,1,0
+FOSCARNET | injectable,7,0,0,0
+FOSPHENYTOIN | injectable,6,0,0,1
+FULVESTRANT | injectable,15,0,1,0
+GADOBUTROL | injectable,5,0,1,0
+GADOTERATE MEGLUMINE | injectable,5,0,1,0
+GADOTERIDOL | injectable,2,0,0,0
+GALLIUM GA-68 GOZETOTIDE | injectable,3,0,0,0
+GANCICLOVIR | injectable,5,0,0,1
+GANIRELIX | injectable,7,0,0,0
+GEMCITABINE | injectable,13,0,0,1
+GENTAMICIN | injectable,5,0,0,1
+GLATIRAMER | injectable,7,0,0,0
+GLYCOPYRROLATE | injectable,21,0,1,1
+GRANISETRON | injectable,5,0,0,1
+HALOPERIDOL DECANOATE | injectable,10,0,1,1
+HALOPERIDOL | injectable,3,0,0,1
+HETASTARCH | injectable,2,0,0,0
+HYDROCORTISONE | injectable,4,0,0,0
+HYDROXYPROGESTERONE CAPROATE | injectable,1,0,0,0
+HYDROXYZINE | injectable,1,0,0,0
+IBANDRONATE | injectable,3,0,0,0
+IBUPROFEN LYSINE | injectable,2,0,0,0
+IBUTILIDE | injectable,2,0,0,0
+ICATIBANT | injectable,7,0,1,0
+IDARUBICIN | injectable,3,0,0,1
+INDIUM IN-111 OXYQUINOLINE | injectable,2,0,0,0
+IODIXANOL | injectable,2,0,0,0
+IOFLUPANE I-123 | injectable,2,0,0,0
+IOHEXOL | injectable,2,0,0,0
+IOPAMIDOL | injectable,2,0,0,0
+IRINOTECAN | injectable,10,0,1,1
+IRON SUCROSE | injectable,4,0,1,0
+ISONIAZID | injectable,1,0,0,0
+ISOPROTERENOL | injectable,10,0,0,0
+ISOSULFAN BLUE | injectable,6,0,0,0
+KETAMINE | injectable,7,1,1,1
+LABETALOL | injectable,7,0,0,1
+LACOSAMIDE | injectable,13,1,0,0
+LANREOTIDE | injectable,3,0,0,0
+LEUCOVORIN | injectable,9,0,0,1
+LEUPROLIDE | injectable,3,0,1,0
+LEVETIRACETAM | injectable,18,0,0,1
+LEVOCARNITINE | injectable,6,0,0,1
+LEVOFLOXACIN | injectable,6,0,0,1
+LEVOLEUCOVORIN | injectable,6,0,0,1
+LEVOTHYROXINE | injectable,6,0,0,1
+LINCOMYCIN | injectable,6,0,1,0
+LINEZOLID | injectable,9,0,0,1
+LIOTHYRONINE | injectable,1,0,0,0
+MAGNESIUM CHLORIDE / POTASSIUM CHLORIDE / SODIUM ACETATE / SODIUM CHLORIDE / SODIUM GLUCONATE | injectable,3,0,0,0
+MAGNESIUM SULFATE HEPTAHYDRATE | injectable,9,0,0,0
+MANGANESE | injectable,2,0,0,0
+MANNITOL | injectable,5,0,0,0
+MEBROFENIN | injectable,2,0,0,0
+MEDROXYPROGESTERONE | injectable,7,0,0,1
+MEPIVACAINE | injectable,2,0,0,0
+MEROPENEM | injectable,9,0,0,0
+MESNA | injectable,6,0,0,1
+METHADONE | injectable,4,1,0,1
+METHOCARBAMOL | injectable,8,0,0,1
+METHOHEXITAL | injectable,2,1,0,0
+METHYLENE BLUE | injectable,8,0,0,1
+METHYLERGONOVINE | injectable,2,0,0,0
+METOCLOPRAMIDE | injectable,5,0,0,0
+METOPROLOL | injectable,6,0,0,1
+MICAFUNGIN | injectable,9,0,1,1
+MILRINONE | injectable,9,0,0,1
+MITOMYCIN | injectable,6,0,0,1
+MITOXANTRONE | injectable,3,0,0,0
+MOXIFLOXACIN | injectable,2,0,1,0
+MYCOPHENOLATE MOFETIL | injectable,6,0,0,0
+NAFCILLIN | injectable,6,0,0,0
+NALBUPHINE | injectable,2,0,0,0
+NALMEFENE | injectable,2,0,0,0
+NALOXONE | injectable,15,0,0,1
+NELARABINE | injectable,10,0,0,0
+NEOSTIGMINE METHYLSULFATE | injectable,14,0,1,1
+NICARDIPINE | injectable,14,0,0,0
+NITROGLYCERIN | injectable,2,0,0,0
+NOREPINEPHRINE | injectable,17,0,0,1
+OCTREOTIDE | injectable,10,0,0,0
+OLANZAPINE | injectable,8,0,0,0
+ONDANSETRON | injectable,10,0,0,1
+ORPHENADRINE | injectable,3,0,0,1
+OXACILLIN | injectable,5,0,0,0
+OXALIPLATIN | injectable,11,0,1,0
+OXYTOCIN | injectable,3,0,0,1
+PACLITAXEL | injectable,14,0,0,0
+PALONOSETRON | injectable,12,0,1,0
+PAMIDRONATE | injectable,2,0,0,0
+PANTOPRAZOLE | injectable,15,0,0,1
+PARICALCITOL | injectable,5,0,0,0
+PEMETREXED DISODIUM HEMIPENTAHYDRATE | injectable,7,0,0,0
+PEMETREXED DISODIUM HEPTAHYDRATE | injectable,3,0,0,0
+PEMETREXED | injectable,9,0,0,0
+PENICILLIN G | injectable,5,0,0,0
+PENTAMIDINE DIISETHIONATE | injectable,1,0,0,0
+PENTAMIDINE ISETHIONATE | injectable,3,0,1,0
+PENTETIC ACID | injectable,2,0,0,0
+PENTOBARBITAL | injectable,2,1,0,1
+PHENTOLAMINE | injectable,3,0,0,1
+PHENYLEPHRINE | injectable,19,0,0,1
+PHENYTOIN | injectable,2,0,0,1
+PHYTONADIONE | injectable,10,0,0,0
+PIPERACILLIN / TAZOBACTAM | injectable,11,0,1,0
+PLERIXAFOR | injectable,9,0,1,0
+POLYMYXIN B | injectable,5,0,0,1
+POSACONAZOLE | injectable,7,0,1,0
+POTASSIUM ACETATE | injectable,3,0,0,0
+POTASSIUM CHLORIDE / SODIUM CHLORIDE | injectable,4,0,0,0
+POTASSIUM CHLORIDE | injectable,6,0,0,0
+"POTASSIUM PHOSPHATE, DIBASIC / POTASSIUM PHOSPHATE, MONOBASIC | injectable",3,0,0,0
+PRALATREXATE | injectable,2,0,0,0
+PRILOCAINE | injectable,1,0,0,0
+PROCAINAMIDE | injectable,5,0,0,0
+PROCHLORPERAZINE EDISYLATE | injectable,9,0,0,1
+PROGESTERONE | injectable,4,0,0,1
+PROPOFOL | injectable,10,0,0,1
+PROTAMINE | injectable,1,0,0,0
+PYRIDOXINE | injectable,1,0,0,0
+REGADENOSON | injectable,12,0,0,1
+ROMIDEPSIN | injectable,1,0,0,0
+SELENIUM | injectable,2,0,0,0
+SILDENAFIL | injectable,2,0,0,0
+SODIUM BENZOATE / SODIUM PHENYLACETATE | injectable,3,0,0,0
+SODIUM CHLORIDE | injectable,12,0,1,1
+SODIUM FERRIC GLUCONATE COMPLEX | injectable,2,0,0,1
+SODIUM FLUORIDE F-18 | injectable,10,0,0,0
+SODIUM NITROPRUSSIDE | injectable,10,0,0,0
+"SODIUM PHOSPHATE, DIBASIC, ANHYDROUS / SODIUM PHOSPHATE, MONOBASIC, MONOHYDRATE | injectable",3,0,0,0
+"SODIUM PHOSPHATE, DIBASIC, HEPTAHYDRATE / SODIUM PHOSPHATE, MONOBASIC, MONOHYDRATE | injectable",2,0,0,0
+SODIUM TETRADECYL SULFATE | injectable,1,0,0,1
+STREPTOMYCIN | injectable,1,0,0,0
+SUCCINYLCHOLINE | injectable,20,0,1,1
+SUGAMMADEX | injectable,18,0,0,1
+SULFAMETHOXAZOLE / TRIMETHOPRIM | injectable,2,0,0,0
+SUMATRIPTAN | injectable,12,0,0,1
+TACROLIMUS | injectable,2,0,0,0
+TECHNETIUM TC-99M SESTAMIBI | injectable,2,0,0,0
+TERBUTALINE | injectable,2,0,0,1
+TERIPARATIDE | injectable,5,0,0,0
+TESTOSTERONE CYPIONATE | injectable,11,1,0,1
+TESTOSTERONE ENANTHATE | injectable,3,1,0,1
+TESTOSTERONE | injectable,1,1,0,0
+TETRADECYL HYDROGEN | injectable,1,0,0,0
+TETRAKISCOPPER TETRAFLUOROBORATE | injectable,2,0,0,0
+THIAMINE | injectable,12,0,0,0
+THIOTEPA | injectable,8,0,0,1
+TIGECYCLINE | injectable,6,0,0,0
+TIROFIBAN | injectable,4,0,0,0
+TOBRAMYCIN | injectable,8,0,1,0
+TOPOTECAN | injectable,5,0,0,0
+TRANEXAMIC ACID | injectable,16,0,0,0
+TREPROSTINIL | injectable,5,0,0,0
+TRIAMCINOLONE ACETONIDE | injectable,11,0,0,1
+TRIMETHOBENZAMIDE | injectable,2,0,0,0
+TRISODIUM | injectable,3,0,0,0
+TROMETHAMINE | injectable,3,0,0,0
+VALRUBICIN | injectable,2,0,0,1
+VANCOMYCIN | injectable,18,0,1,1
+VASOPRESSIN | injectable,8,0,0,0
+"VASOPRESSIN, UNSPECIFIED | injectable",3,0,0,0
+VECURONIUM | injectable,6,0,0,1
+VERAPAMIL | injectable,13,0,1,0
+VINBLASTINE | injectable,1,0,0,0
+VINCRISTINE | injectable,1,0,0,0
+VINORELBINE | injectable,2,0,0,0
+VORICONAZOLE | injectable,10,0,0,1
+ZINC | injectable,10,0,0,0
+ZIPRASIDONE | injectable,4,0,0,0
+ZOLEDRONIC ACID | injectable,13,0,0,1

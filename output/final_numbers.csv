@@ -1,0 +1,23 @@
+number,value,source file
+generic drugs on the market 12/31/2021 (test table),1348,data/processed/drugs_2021.csv
+new shortages first posted 2022-2026,22,drugs_2021.csv
+injectables on the market 2021,297,wk3_findings.csv
+new shortages among injectables,14,wk3_findings.csv
+"risk ratio, injectable vs not",6.19,wk3_findings.csv
+"risk ratio, controlled vs not",4.96,wk3_findings.csv
+"risk ratio, <=2 makers vs 3+",0.75,wk3_findings.csv
+controlled injectables on the market 2021,12,drugs_2021.csv
+"of those, new shortages",3,drugs_2021.csv
+"ONE NUMBER: top-50 hits, injectables first / controlled on top",4.5,wk5_top50_hits.csv
+"  95% Wilson range, low",1.6,wk5_top50_hits.csv
+"  95% Wilson range, high",9.4,wk5_top50_hits.csv
+"top-50 hits, fewest makers first",0.0,wk5_top50_hits.csv
+"top-50 hits, 50 at random",0.8,wk5_top50_hits.csv
+PR-AUC Firth (after Week 5 fix),0.086,wk5_method_fixed.csv
+PR-AUC injectables-first rule,0.069,wk5_method_fixed.csv
+generic injectables on the market today and not short,315,wk7_injectables_today.csv
+  with 2 or fewer makers,87,wk7_injectables_today.csv
+  with a To Be Discontinued notice,47,wk7_injectables_today.csv
+companies holding an application for them,327,wk7_companies.csv
+controlled injectables today with a Hikma company,8,final_A2_controlled_makers.csv
+controlled injectables today where Hikma is the only maker,0,final_A2_controlled_makers.csv
