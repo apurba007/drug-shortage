@@ -34,11 +34,14 @@ python make_notebook.py                # optional: notebook + HTML with every ou
 it. Afterwards,
 
 ```bash
-git status --short output/
+git status --short
 ```
 
-should list only `output/run_log.txt` (it has timestamps and run times) and, if you ran it, the chart PNGs (font
-rendering differs between computers). Every CSV and `FINAL_SUMMARY.md` should be unchanged. The headline numbers are
+should list only `output/run_log.txt` (it has timestamps, run times and your folder path) and, if you ran
+`make_notebook.py`, the two notebook files. Every CSV and `FINAL_SUMMARY.md` should be unchanged. On a different
+operating system the chart PNGs may also show as changed because fonts render differently; the numbers don't change.
+This check was run on a fresh clone in a new virtual environment: every CSV, `FINAL_SUMMARY.md` and chart came out
+identical. The headline numbers are
 in `output/FINAL_SUMMARY.md` and `output/final_numbers.csv`.
 
 **Why a data snapshot?** FDA's shortage list, NDC Directory and Drugs@FDA change daily, so pulling them fresh gives

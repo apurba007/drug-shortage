@@ -32,10 +32,10 @@ def main():
         print(f"downloading {URL}\n  -> {zpath}")
 
         def progress(blocks, size, total):
-            sys.stdout.write(f"\r  {min(blocks * size, total) / 1e6:6.0f} of {total / 1e6:.0f} MB")
-            sys.stdout.flush()
+            done = min(blocks * size, total)
+            if blocks % 1250 == 0 or done == total:          # about every 10 MB
+                print(f"  {done / 1e6:4.0f} of {total / 1e6:.0f} MB", flush=True)
         urllib.request.urlretrieve(URL, zpath, progress)
-        print()
     h = hashlib.sha256()
     with open(zpath, "rb") as f:
         for chunk in iter(lambda: f.read(1 << 20), b""):
